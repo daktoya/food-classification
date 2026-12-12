@@ -2,7 +2,7 @@ prepare:
   image_size: 64
 
 train:
-  model: logistic_regression
+  model: random_forest
   random_state: 42
 
 augment:

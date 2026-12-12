@@ -34,13 +34,13 @@ stages:
       size: 1696
     params:
       params.yaml:
-        train.model: logistic_regression
+        train.model: random_forest
         train.random_state: 42
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: b526c82b82ae22e9311990e12766e65b
-      size: 50012
+      md5: 334109d1a09384efdcae72a4c4153238
+      size: 20277273
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -50,8 +50,8 @@ stages:
       size: 16221243
     - path: models/model.joblib
       hash: md5
-      md5: b526c82b82ae22e9311990e12766e65b
-      size: 50012
+      md5: 334109d1a09384efdcae72a4c4153238
+      size: 20277273
     - path: src/evaluate.py
       hash: md5
       md5: 774ca557b9a46a7ae0ee915eabc83e82
@@ -59,7 +59,7 @@ stages:
     outs:
     - path: metrics/metrics.json
       hash: md5
-      md5: bcb72ed421cde978d9999a420dc5fa66
+      md5: 356091bc6632c915c3abfbcb5570a333
       size: 139
   augment:
     cmd: python src/augment.py
