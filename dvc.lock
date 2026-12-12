@@ -61,3 +61,24 @@ stages:
       hash: md5
       md5: 9f5055c20db08799e35a2ac9d2470690
       size: 131
+  augment:
+    cmd: python src/augment.py
+    deps:
+    - path: data/processed/training.npz
+      hash: md5
+      md5: 23902a357247c1cc06e83ac59009239b
+      size: 47996595
+    - path: src/augment.py
+      hash: md5
+      md5: 057465adc447b4fbecd8aa9391ec1f02
+      size: 2310
+    params:
+      params.yaml:
+        augment.brightness: 0.2
+        augment.random_state: 42
+        augment.rotation: 15
+    outs:
+    - path: data/augmented/training.npz
+      hash: md5
+      md5: 38c2eeea12b349c7acc09059d52434a1
+      size: 92449265

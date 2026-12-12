@@ -4,3 +4,8 @@ prepare:
 train:
   model: logistic_regression
   random_state: 42
+
+augment:
+  rotation: 15
+  brightness: 0.2
+  random_state: 42

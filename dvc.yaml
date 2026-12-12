@@ -27,3 +27,14 @@ stages:
     metrics:
     - metrics/metrics.json:
         cache: false
+  augment:
+    cmd: python src/augment.py
+    deps:
+    - data/processed/training.npz
+    - src/augment.py
+    params:
+    - augment.brightness
+    - augment.random_state
+    - augment.rotation
+    outs:
+    - data/augmented/training.npz
