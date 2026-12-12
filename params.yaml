@@ -1,0 +1,6 @@
+prepare:
+  image_size: 64
+
+train:
+  model: logistic_regression
+  random_state: 42

@@ -1,0 +1,63 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: e17d0da2e4083836e41c316954cdbbc4.dir
+      size: 452709438
+      nfiles: 5002
+    - path: src/prepare.py
+      hash: md5
+      md5: 18801be966efdfc866554fe612ac98e1
+      size: 2567
+    params:
+      params.yaml:
+        prepare.image_size: 64
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: b005a2d14ea6ae4594a5f43276856484.dir
+      size: 80387109
+      nfiles: 3
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/training.npz
+      hash: md5
+      md5: 23902a357247c1cc06e83ac59009239b
+      size: 47996595
+    - path: src/train.py
+      hash: md5
+      md5: 5db0f119039888e2b2db819402d6dcd8
+      size: 1696
+    params:
+      params.yaml:
+        train.model: logistic_regression
+        train.random_state: 42
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 13b483ab1f0f022024d8b1750bca4d26
+      size: 50012
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/validation.npz
+      hash: md5
+      md5: 55a0e28f9d44b2c868e183a66900491f
+      size: 16221243
+    - path: models/model.joblib
+      hash: md5
+      md5: 13b483ab1f0f022024d8b1750bca4d26
+      size: 50012
+    - path: src/evaluate.py
+      hash: md5
+      md5: 774ca557b9a46a7ae0ee915eabc83e82
+      size: 1288
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 9f5055c20db08799e35a2ac9d2470690
+      size: 131
