@@ -34,13 +34,13 @@ stages:
       size: 1696
     params:
       params.yaml:
-        train.model: random_forest
+        train.model: svm
         train.random_state: 42
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 334109d1a09384efdcae72a4c4153238
-      size: 20277273
+      md5: 616a5d31971175176c4802ed12662005
+      size: 353476476
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -50,8 +50,8 @@ stages:
       size: 16221243
     - path: models/model.joblib
       hash: md5
-      md5: 334109d1a09384efdcae72a4c4153238
-      size: 20277273
+      md5: 616a5d31971175176c4802ed12662005
+      size: 353476476
     - path: src/evaluate.py
       hash: md5
       md5: 774ca557b9a46a7ae0ee915eabc83e82
@@ -59,7 +59,7 @@ stages:
     outs:
     - path: metrics/metrics.json
       hash: md5
-      md5: 356091bc6632c915c3abfbcb5570a333
+      md5: 4dae7b7cc7d6da733eaa1934bcea5fd4
       size: 139
   augment:
     cmd: python src/augment.py

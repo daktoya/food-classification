@@ -2,7 +2,7 @@ prepare:
   image_size: 64
 
 train:
-  model: random_forest
+  model: svm
   random_state: 42
 
 augment:
