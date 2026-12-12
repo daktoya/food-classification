@@ -18,7 +18,7 @@ random_state = params["train"]["random_state"]
 
 
 # Загрузка обучающей выборки
-with np.load("data/processed/training.npz") as data:
+with np.load("data/augmented/training.npz") as data:
     X_train = data["X"]
     y_train = data["y"]
 

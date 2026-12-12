@@ -11,7 +11,7 @@ stages:
   train:
     cmd: python src/train.py
     deps:
-    - data/processed/training.npz
+    - data/augmented/training.npz
     - src/train.py
     params:
     - train.model

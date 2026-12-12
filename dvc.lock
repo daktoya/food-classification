@@ -24,13 +24,13 @@ stages:
   train:
     cmd: python src/train.py
     deps:
-    - path: data/processed/training.npz
+    - path: data/augmented/training.npz
       hash: md5
-      md5: 23902a357247c1cc06e83ac59009239b
-      size: 47996595
+      md5: 38c2eeea12b349c7acc09059d52434a1
+      size: 92449265
     - path: src/train.py
       hash: md5
-      md5: 5db0f119039888e2b2db819402d6dcd8
+      md5: 83d667728f203d6df27f9c711ce49394
       size: 1696
     params:
       params.yaml:
@@ -39,7 +39,7 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 13b483ab1f0f022024d8b1750bca4d26
+      md5: b526c82b82ae22e9311990e12766e65b
       size: 50012
   evaluate:
     cmd: python src/evaluate.py
@@ -50,7 +50,7 @@ stages:
       size: 16221243
     - path: models/model.joblib
       hash: md5
-      md5: 13b483ab1f0f022024d8b1750bca4d26
+      md5: b526c82b82ae22e9311990e12766e65b
       size: 50012
     - path: src/evaluate.py
       hash: md5
@@ -59,8 +59,8 @@ stages:
     outs:
     - path: metrics/metrics.json
       hash: md5
-      md5: 9f5055c20db08799e35a2ac9d2470690
-      size: 131
+      md5: bcb72ed421cde978d9999a420dc5fa66
+      size: 139
   augment:
     cmd: python src/augment.py
     deps:
